@@ -1,7 +1,9 @@
 import json
 import os
-from pydantic import BaseModel, Field, StrictInt
+
 from fastapi import FastAPI, HTTPException, Response
+from pydantic import BaseModel, Field, StrictInt
+
 
 def load_config():
     config_path = os.getenv("APP_CONFIG", "examples/config.json")
@@ -20,7 +22,7 @@ class ReservationService:
     def __init__(self, initial_stock):
         self.stock = dict(initial_stock)
         self.used_ids = set()
-        self.reservations = dict()
+        self.reservations = {}
 
     def get_state(self):
         return {"available": self.stock, "active_ids": sorted(self.reservations.keys())}
