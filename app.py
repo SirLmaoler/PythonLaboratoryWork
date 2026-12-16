@@ -1,11 +1,13 @@
 import json
 import os
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt
+from fastapi import FastAPI, HTTPException, Response
 
 def load_config():
     config_path = os.getenv("APP_CONFIG", "examples/config.json")
     with open(config_path, "r", encoding="utf-8") as file:
         return json.load(file)
+
 
 class BusinessError(Exception):
     def __init__(self, status_code, detail):
@@ -46,6 +48,36 @@ class ReservationService:
         del self.reservations[r_id]
 
 
+class ReservationRequest(BaseModel):
+    id: str = Field(min_length=1, pattern=r"^[a-zA-Z0-9_-]+$")
+    sku: str = Field(min_length=1)
+    quantity: StrictInt
+
+
 config = load_config()
 logic = ReservationService(config.get("stock", {}))
+app = FastAPI()
 
+@app.get("/state", status_code=200)
+def get_state():
+    return logic.get_state()
+
+@app.post("/reservations", status_code=201)
+def create_reservation(new_reservation: ReservationRequest):
+    try:
+        new_res_id = logic.create_reservation(
+            new_reservation.id,
+            new_reservation.sku,
+            new_reservation.quantity
+        )
+        return {"id": new_res_id}
+    except BusinessError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.detail) from e
+
+@app.delete("/reservations/{r_id}", status_code=204)
+def remove_reservation(r_id: str):
+    try:
+        logic.remove_reservation(r_id)
+        return Response(status_code=204)
+    except BusinessError as e:
+        raise HTTPException(status_code=e.status_code, detail=e.detail) from e
