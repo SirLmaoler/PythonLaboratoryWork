@@ -1,6 +1,5 @@
 import json
 import os
-import functools # Добавлена неиспользуемая библиотеку для падения линтера (не пройдёт ruff check .)
 
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, Field, StrictInt
