@@ -25,29 +25,27 @@ REST API сервис на FastAPI для резервирования това�
 
 ## Запуск сервиса
 
-По умолчанию сервис загружает начальные данные из `examples/config.json`. Путь к альтернативному файлу конфигурации можно передать через переменную окружения `APP_CONFIG`.
-Ниже приведены примеры как это можно сделать (нужен JSON-файл формата `{"stock": {"A": 5, "B": 10}}`).
-
-  * Windows (PowerShell):
-    ```powershell
-    $env:APP_CONFIG="path/to/custom_config.json"
-    python -m uvicorn app:app --reload
-    ```
-  * Windows (CMD):
-    ```cmd
-    set APP_CONFIG=path/to/custom_config.json
-    python -m uvicorn app:app --reload
-    ```
-  * Linux / macOS:
-    ```bash
-    APP_CONFIG=path/to/custom_config.json python -m uvicorn app:app --reload
-    ```
-
 **Сервис запускается следующей командой:**
 ```bash
 python -m uvicorn app:app --reload
 ```
 Его можно открыть, перейдя по адресу: `http://127.0.0.1:8000`. Кроме того, после запуска доступна интерактивная документация Swagger UI по адресу: `http://127.0.0.1:8000/docs` - там можно нагляднее отправить все тестовые запросы прямо из браузера без использования терминала.
+
+По умолчанию сервис загружает начальные данные из `examples/config.json`. Путь к альтернативному файлу конфигурации можно передать через переменную окружения `APP_CONFIG`.
+Ниже приведены примеры, как это можно сделать (нужен JSON-файл формата `{"stock": {"A": 5, "B": 10}}`).
+
+  * Windows (PowerShell):
+    ```powershell
+    $env:APP_CONFIG="path/to/custom_config.json"
+    ```
+  * Windows (CMD):
+    ```cmd
+    set APP_CONFIG=path/to/custom_config.json
+    ```
+  * Linux / macOS:
+    ```bash
+    export APP_CONFIG=path/to/custom_config.json
+    ```
 
 ## Запуск тестов и линтера
 
